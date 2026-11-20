@@ -43,6 +43,9 @@ cluster_after_data <- map2(cluster_dates$after_start_date, cluster_dates$after_e
 names(cluster_after_data) <- nms
 map_dbl(cluster_after_data, nrow) # we're going to need to download data from a greater length of time for this to work properly. For now, we just have a somewhat limited amount.
 
+write_rds(cluster_before_data, "data/created/cluster_before_data.RDS")
+write_rds(cluster_after_data, "data/created/cluster_after_data.RDS")
+
 # 5. Artificially remove individuals from the before data
 # Named list of who died, keyed by cluster ID
 whodied <- deaths_clustered %>%
@@ -164,7 +167,7 @@ rem <- map(cluster_before_removed, ~{
 names(rem) <- nms
 rem <- purrr::list_rbind(rem, names_to = "cluster") %>% mutate(cluster = as.numeric(cluster))
 
-df <- left_join(df, rem, by = "cluster")
+df <- left_join(df, rem)
 
 # Some exploratory data analysis ------------------------------------------
 ## how will we deal with the number of individuals in the network?
@@ -185,6 +188,7 @@ df %>%
   labs(y = "Value", x = "Deaths cluster", )+
   theme(legend.position = "bottom")
 clusters_kept <- df %>% filter(n_removed > 0) %>% pull(cluster) %>% unique() %>% sort()
+write_rds(clusters_kept, file = "data/created/clusters_kept.RDS")
 
 #Next move is to take a random sampling of how different 5-day periods separated by a small amount of time are from each other, and then see if these differences are statistically significant?
 # XXX also should come back to this later and look at roosts
