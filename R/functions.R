@@ -16,7 +16,7 @@ get_deaths <- function(ww, min_date, max_date){
   ww %>%
     dplyr::filter(!is.na(date_death)) %>%
     dplyr::filter(date_death >= min_date, date_death <= max_date) %>%
-    dplyr::select(Nili_id, date_death, `death/hospital`, comments, death_kg,	death_kg_detail)
+    dplyr::select(Nili_id, date_death, `death/hospital`, comments, death_kg, death_kg_detail)
 }
 
 fix_names_ages <- function(gps, ww_file){

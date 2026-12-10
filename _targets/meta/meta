@@ -2,13 +2,7 @@ name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iterat
 pw|stem|c004d56cab4ad004|27e4d6e31d138f35|2c530c1562a7fbd1|-1536787549|movebankCredentials/pw.Rda|t18907.7359670883s|s96b|96|file|local|vector|||12||
 loginObject|stem|e4075cacaddd6002|09276ad0d9744a86|c41411cb35a9bc5c|-1147792597||t20223.9565035038s|s248b|248|rds|local|vector|||0.016||
 .Random.seed|object|202bf19284987d4a|||||||||||||||
-max_date|stem|47a63891fbd1f177|9070afec66c3842b|2c530c1562a7fbd1|2114818810||t20229.7262352358s|s81b|81|rds|local|vector|||10.094||
-min_date|stem|cd65cc2b5515a1a0|651aed199f035206|2c530c1562a7fbd1|1906631837||t20229.7262365054s|s80b|80|rds|local|vector|||0||
 ww_file|stem|321be17e19ae726c|d49d7859b2887b5f|2c530c1562a7fbd1|-814932461|data/raw/whoswho_vultures_20250422_new_kg.xlsx|t20229.7655283036s|s481986b|481986|file|local|vector|||6.406||
-ww|stem|1fd67d676a8c608b|5a07253e3429dffc|2a2970cbd06ce48e|988165022||t20472.7836852811s|s46588b|46588|rds|local|vector|||2.5|There were 3 warnings in `mutate()`. The first warning was: i In argument: `across(all_of(date_cols), ~as.Date(as.numeric(.x), origin =   '1899-12-30'))`. Caused by warning in `as.Date()`: ! NAs introduced by coercion i Run `dplyr::last_dplyr_warnings()` to see the 2 remaining warnings.|
-deaths|stem|1cf638a97bc24f3d|44ccfe5f82e48036|39dfefbc55f8e62e|1071825309||t20472.783686939s|s7300b|7300|rds|local|vector|||0.016||
-mm|stem|5fc7fca7de1784b9|bff2be865a69c570|2c530c1562a7fbd1|674723417||t20472.7847451238s|s23467b|23467|rds|local|vector|||6.672||
-ww_file_new|stem|744c7fb0370f4f69|2dac7eb5ccca7866|2c530c1562a7fbd1|-1857894588|data/raw/whoswho_vultures_20251201_new.xlsx|t20472.7822969876s|s482446b|482446|file|local|vector|||0.954||
 ww_new|stem|9c8cb54ccc51b375|80cd4c25fe890f52|43104af06dc1f52c|-2027726717||t20472.9928104601s|s48424b|48424|rds|local|vector|||2.469||
 bbox_south_big|stem|e0e935b0e872b75b|bf5c509ea4a74374|2c530c1562a7fbd1|-1748307047||t20473.9065968435s|s1133b|1133|rds|local|vector|||1.25||
 ct|stem|37d56571827d1d53|bb375a30fa348382|2c530c1562a7fbd1|-578099800||t20481.0430727511s|s52b|52|rds|local|vector|||1.25||
@@ -201,6 +195,23 @@ removed_deploy|stem|0c5adcb4441f5be5|400ee6de6bfe34d3|8c187d2bca47ec80|68056242|
 cleaned|stem|c4afc8c11ea2f025|50d59b02052662ee|d9c0df90a2818776|-863814015||t20764.0077232847s|s557754631b|557754631|rds|local|vector|||1453.672||
 downsampled|stem|1eac194343bade04|84cc9f1078bbea5c|535f0e460f5674f6|-1777741541||t20764.0180937619s|s394471755b|394471755|rds|local|vector|||556.594||
 downsampled_masked|stem|d802a5abdb47c52e|5783b3ebb342f2f4|00155911a6222bc5|-710076677||t20764.0225225813s|s265909339b|265909339|rds|local|vector|||127.219|attribute variables are assumed to be spatially constant throughout all geometries|
+gps_21|stem|29f4774fbab7e4bc|6ef7f6fe5a7ec3a4|24fcc8c2d8d330e0|535051374||t20769.8841419236s|s36025026b|36025026|rds|local|vector|||44.016||
+gps_22|stem|f3f8807cc0530b46|35571c9e82f809c4|0f9dfd6cdd97d763|296961421||t20769.8842358432s|s42261836b|42261836|rds|local|vector|||48.281||
+gps_withdaylight_21|stem|a0a4aca2c20834f0|9f00f1386f64b74e|db412e96eaff89e7|-137160254||t20769.8846369669s|s46204440b|46204440|rds|local|vector|||14.297||
+roosts|stem|e76a8139f2404b21|b1d2ca0a5ee27050|e04e098520cb9d2f|-1266328948||t20769.884697681s|s3011997b|3011997|rds|local|vector|||109.281||
+gps_withdaylight_22|stem|9fc2adf3cada88df|965a64f9b6902c96|da00ce379ee01356|-663834097||t20769.8847725787s|s53668817b|53668817|rds|local|vector|||12.234||
+seeds_21|stem|a04742245db94a12|8ccee31854e5a8d9|1148e0fee50233bb|-1525200318||t20769.8847944662s|s597b|597|rds|local|vector|||0.75||
+gps_diffusion_21|stem|17cd3d46e0ed9db9|e45901f49460f830|682fe9b1e7908b2f|-1495170224||t20769.8849309765s|s37341608b|37341608|rds|local|vector|||1.234||
+seeds_22|stem|bc40899be7dea72d|0d6cdf1c93276e1c|f6168ff16e8b7f1c|1058458476||t20769.8849440346s|s737b|737|rds|local|vector|||0.39||
+first_sightings_21|stem|da913249254210af|e7aebecb76bf33aa|e0cfe305aa6a1f8d|872979057||t20769.8850443984s|s196248b|196248|rds|local|vector|||4.437||
+gps_diffusion_22|stem|8385200375fca1d2|bef2c52231847a32|c957520ecfb939de|-1275205007||t20769.8851303852s|s43267402b|43267402|rds|local|vector|||1.375||
+roosts_windows_3|stem|082eab21c6c30cf7|ee964d80c6eaa3c6|038e7877fe8fa7af|1842923171||t20769.8851893512s|s4686582b|4686582|rds|local|vector|||40.047||
+roosts_sris_3|stem|26333f7de28cde6b|b5a401bd1c489993|48fb37607ac730e3|-2104779555||t20485.9744955704s||8891993|rds|local|vector|||0.469||i In index: 1. i With name: 2019.08.13_2019.08.15. Caused by error in `spatsoc::edge_dist()` at R/getEdges_new_2026-02-01.R:552:5: ! timegroup must be provided
+max_date|stem|20c623d4cf80da60|9070afec66c3842b|2c530c1562a7fbd1|2114818810||t20796.8011395117s|s83b|83|rds|local|vector|||2.407||
+min_date|stem|3306a04e1463bb75|651aed199f035206|2c530c1562a7fbd1|1906631837||t20796.801139974s|s82b|82|rds|local|vector|||2.422||
+ww_file_new|stem|50ebcf8aed772336|c19a96184c05fec3|2c530c1562a7fbd1|-1857894588|data/raw/whoswho_vultures_20261029_new_kg.xlsx|t20796.8228178s|s493359b|493359|file|local|vector|||2.188||
+ww|stem|d0b2615e7eaba0af|8faabe0a1f5bd630|65adb711fb1aa76b|988165022||t20796.8230366506s|s51352b|51352|rds|local|vector|||2.734|There were 3 warnings in `mutate()`. The first warning was: i In argument: `across(all_of(date_cols), ~as.Date(as.numeric(.x), origin =   '1899-12-30'))`. Caused by warning in `as.Date()`: ! NAs introduced by coercion i Run `dplyr::last_dplyr_warnings()` to see the 2 remaining warnings.|
+deaths|stem|e9b6e54c77bc3374|44ccfe5f82e48036|af89c65ab8e9759b|1071825309||t20796.823040584s|s8615b|8615|rds|local|vector|||0.016||
 plot_network_fixed|function|3d1bc3b1931618db
 split_overlapping|function|88449f1dddee038c
 get_ww|function|f16ceabcfa33c5cd
@@ -222,18 +233,7 @@ make_sri_df|function|c6a900d397d69147
 fix_names_ages|function|3077fd73cdf890d4
 network_metrics|function|f8c5de248f3fd49a
 get_daylight_hours|function|752cbee32af4a29d
-spaceTimeGroups_new|function|92beca8094521e52
-getRoostEdges_new|function|f7ec0d0913507eae
-getEdges_new|function|038cf2bf49112800
-gps_21|stem|29f4774fbab7e4bc|6ef7f6fe5a7ec3a4|24fcc8c2d8d330e0|535051374||t20769.8841419236s|s36025026b|36025026|rds|local|vector|||44.016||
-gps_22|stem|f3f8807cc0530b46|35571c9e82f809c4|0f9dfd6cdd97d763|296961421||t20769.8842358432s|s42261836b|42261836|rds|local|vector|||48.281||
-gps_withdaylight_21|stem|a0a4aca2c20834f0|9f00f1386f64b74e|db412e96eaff89e7|-137160254||t20769.8846369669s|s46204440b|46204440|rds|local|vector|||14.297||
-roosts|stem|e76a8139f2404b21|b1d2ca0a5ee27050|e04e098520cb9d2f|-1266328948||t20769.884697681s|s3011997b|3011997|rds|local|vector|||109.281||
-gps_withdaylight_22|stem|9fc2adf3cada88df|965a64f9b6902c96|da00ce379ee01356|-663834097||t20769.8847725787s|s53668817b|53668817|rds|local|vector|||12.234||
-seeds_21|stem|a04742245db94a12|8ccee31854e5a8d9|1148e0fee50233bb|-1525200318||t20769.8847944662s|s597b|597|rds|local|vector|||0.75||
-gps_diffusion_21|stem|17cd3d46e0ed9db9|e45901f49460f830|682fe9b1e7908b2f|-1495170224||t20769.8849309765s|s37341608b|37341608|rds|local|vector|||1.234||
-seeds_22|stem|bc40899be7dea72d|0d6cdf1c93276e1c|f6168ff16e8b7f1c|1058458476||t20769.8849440346s|s737b|737|rds|local|vector|||0.39||
-first_sightings_21|stem|da913249254210af|e7aebecb76bf33aa|e0cfe305aa6a1f8d|872979057||t20769.8850443984s|s196248b|196248|rds|local|vector|||4.437||
-gps_diffusion_22|stem|8385200375fca1d2|bef2c52231847a32|c957520ecfb939de|-1275205007||t20769.8851303852s|s43267402b|43267402|rds|local|vector|||1.375||
-roosts_windows_3|stem|082eab21c6c30cf7|ee964d80c6eaa3c6|038e7877fe8fa7af|1842923171||t20769.8851893512s|s4686582b|4686582|rds|local|vector|||40.047||
-roosts_sris_3|stem|26333f7de28cde6b|b5a401bd1c489993|48fb37607ac730e3|-2104779555||t20485.9744955704s||8891993|rds|local|vector|||0.469||i In index: 1. i With name: 2019.08.13_2019.08.15. Caused by error in `spatsoc::edge_dist()` at R/getEdges_new_2026-02-01.R:552:5: ! timegroup must be provided
+spaceTimeGroups_new|function|36166a1b1c7ce1ca
+getRoostEdges_new|function|4a31b21d9f357b59
+getEdges_new|function|96d9bedd9b28d00f
+mm|stem|61ebda352b91a88b|b3b7476bf032f105|2c530c1562a7fbd1|674723417||t20797.9135707623s|s35323b|35323|rds|local|vector|||9.203|There were 2 warnings in `mutate()`. The first warning was: i In argument: `Date_mm = case_when(...)`. Caused by warning in `as.Date()`: ! NAs introduced by coercion i Run `dplyr::last_dplyr_warnings()` to see the 1 remaining warning.|
