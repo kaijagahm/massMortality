@@ -208,4 +208,16 @@ plot_diffs(diffs_null, diffs_obs, metr = "diff_mn_prop_flight", clst = 20)
 plot_diffs(diffs_null, diffs_obs, metr = "diff_mn_max_disp_m", clst = 20)
 plot_diffs(diffs_null, diffs_obs, metr = "diff_mn_area_m2", clst = 20)
 
+# Order by value of the red points and map on age, how long before the mortality event they were tagged, etc.
+# Sample for each individual
+# Do we see more of an effect for the ones where the boxplots are smaller--any artifacts from the statistical procedure.
+# Is the quick and dirty affecting our ability to make these conclusions?
 
+plot_diffs(diffs_null, diffs_obs, metr = "diff_mn_prop_flight", clst = 10)
+
+#Expect degree and strength to go down a lot more if they lose a friend than if they didn't lose their friend.
+# Rewiring is quick at a global scale--suggests can look at individual level.
+
+# Why would you expect it to change, and given the reason, which measure would you expect to best address the why
+
+# Start with roosting, then feeding, then flight

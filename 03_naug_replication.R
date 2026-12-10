@@ -2,6 +2,7 @@ library(tidyverse)
 library(targets)
 library(ggraph)
 library(tidygraph)
+library(sf)
 source("R/functions.R")
 source("R/getEdges_new_2026-02-01.R")
 

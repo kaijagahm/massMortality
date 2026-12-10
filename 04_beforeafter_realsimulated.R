@@ -667,7 +667,7 @@ plotnode <- function(rand = node_metrs_diffs, obs = df_node_diffs,
     NULL
 }
 
-plotnode(situation = "roost", clst = c(10, 13, 14), measure = "degree_diff",
+plotnode(situation = "feeding", clst = c(10, 13, 14), measure = "degree_diff",
          arrange_by = "degree_diff")+theme(legend.position = "bottom")
 
 plotnode(situation = "roost", clst = c(10, 13, 14), measure = "degree_diff",

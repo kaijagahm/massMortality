@@ -337,7 +337,8 @@ spaceTimeGroups_new <- function(dataset,
   meanLocs <- locs %>%
     dplyr::group_by(across(all_of(c(idCol, "timegroup")))) %>%
     dplyr::summarize(mnLat = mean(.data[[latCol]], na.rm = TRUE),
-                     mnLong = mean(.data[[longCol]], na.rm = TRUE)) # XXX how often does this actually happen? Or maybe we just need this to be robst to a longer threshold
+                     mnLong = mean(.data[[longCol]], na.rm = TRUE),
+                     .groups = "drop_last") # XXX how often does this actually happen? Or maybe we just need this to be robst to a longer threshold
   
   #Join mean locations for ID1 and ID2 in edges
   ef <- edgesFiltered %>%
@@ -551,7 +552,7 @@ getRoostEdges_new <- function(dataset, mode = "distance", roostPolygons = NULL,
     data.table::setDT(dataset)
     edges <- spatsoc::edge_dist(DT = dataset, threshold = distThreshold, 
                                 id = idCol, coords = c("utmE", "utmN"), 
-                                splitBy = dateCol, timegroup = NULL, fillNA = FALSE, 
+                                splitBy = dateCol, timegroup = dateCol, fillNA = FALSE, 
                                 returnDist = TRUE)
     # 2.3 get locs and mean locs
     ## 2.3.1 get locs
@@ -561,8 +562,8 @@ getRoostEdges_new <- function(dataset, mode = "distance", roostPolygons = NULL,
       dplyr::mutate(across(tidyselect::all_of(c(latCol, longCol)), as.numeric))
     ## 2.3.2 get mean locs
     meanLocs <- locs %>% dplyr::group_by(across(all_of(c(idCol, 
-                                                         dateCol)))) %>% dplyr::summarize(mnLat = mean(.data[[latCol]], 
-                                                                                                       na.rm = T), mnLong = mean(.data[[longCol]], na.rm = T))
+                                                         dateCol)))) %>% 
+      dplyr::summarize(mnLat = mean(.data[[latCol]], na.rm = T), mnLong = mean(.data[[longCol]], na.rm = T), .groups = "drop_last")
     ## 2.3.3 join locs to edges
     ef <- edges %>% dplyr::left_join(meanLocs, by = c(ID1 = idCol, 
                                                       dateCol)) %>% dplyr::rename(latID1 = mnLat, longID1 = mnLong) %>% 
