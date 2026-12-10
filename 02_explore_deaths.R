@@ -27,103 +27,6 @@ deaths_simple %>%
   scale_fill_manual(name = "Cause of death",
                     values = c("orange", "red", "yellow", "darkblue", "dodgerblue", "dodgerblue2", "dodgerblue3", "firebrick3", "green3", "gray90"))
 
-# Proof of concept: movement in the two weeks leading up to death ---------
-# 1. Load in data from mvmt soc
-tar_load(cleaned, store = here("~/Desktop/projects/MvmtSoc/_targets/"))
-cleaned <- cleaned %>% mutate(timestamp_il = lubridate::with_tz(timestamp, tzone = "Israel"),
-                              date_il = lubridate::date(timestamp_il))
-
-# 2. Restrict deaths to vultures that died within the bounds of that dataset
-mindate <- min(cleaned$date_il)
-maxdate <- max(cleaned$date_il)
-focal_deaths <- deaths_simple %>%
-  mutate(date_death = lubridate::ymd(date_death)) %>%
-  filter(date_death > mindate + days(30),
-         date_death < maxdate)
-dim(focal_deaths) # we have 49 deaths during this period
-
-# 3. Grab data for those vultures for the 2 weeks leading up to their date of death
-data_list_2weeksbefore <- vector(mode = "list", length = nrow(focal_deaths))
-for(i in 1:length(data_list_2weeksbefore)){
-  if(focal_deaths$Nili_id[i] %in% cleaned$Nili_id){
-    out <- cleaned %>%
-      filter(Nili_id == focal_deaths$Nili_id[i],
-             date_il >= focal_deaths$date_death[i]-days(14),
-             date_il <= focal_deaths$date_death[i]) %>%
-      mutate(days_before_death = as.numeric(difftime(focal_deaths$date_death[i], date_il, units = "days")))
-  }else{
-    out <- cleaned[0,]
-  }
-  data_list_2weeksbefore[[i]] <- out
-}
-
-data_list_1month_2weeksbefore <- vector(mode = "list", length = nrow(focal_deaths))
-for(i in 1:length(data_list_1month_2weeksbefore)){
-  if(focal_deaths$Nili_id[i] %in% cleaned$Nili_id){
-    out <- cleaned %>%
-      filter(Nili_id == focal_deaths$Nili_id[i],
-             dateOnly >= focal_deaths$date_death[i]-days(30),
-             dateOnly <= focal_deaths$date_death[i]-days(14)) %>%
-      mutate(days_before_death = as.numeric(difftime(focal_deaths$date_death[i], date_il, units = "days")))
-  }else{
-    out <- cleaned[0,]
-  }
-  data_list_1month_2weeksbefore[[i]] <- out
-}
-
-mean(map_dbl(data_list_2weeksbefore, nrow)>0) # We have at least some GPS data on 90% of the individuals that died--decent coverage
-mean(map_dbl(data_list_1month_2weeksbefore, nrow)>0) # We have a similar number of individuals that have GPS coverage for the period 1 month-2 weeks before death. I wonder if there's an individual in there that was released only a few days before death, or something.
-
-month <- purrr::list_rbind(data_list_1month_2weeksbefore)
-twoweeks <- purrr::list_rbind(data_list_2weeksbefore)
-
-# Convert to sf
-month <- month %>%
-  st_as_sf(coords = c("location_long", "location_lat"), crs = "WGS84") %>%
-  st_transform(32636)
-twoweeks <- twoweeks %>%
-  st_as_sf(coords = c("location_long", "location_lat"), crs = "WGS84") %>%
-  st_transform(32636)
-
-# 4. Calculate some very basic movement metrics for each day (% points in flight, distance traveled, average speed)
-month_stats <- month %>%
-  arrange(timestamp_il) %>%
-  group_by(Nili_id) %>%
-  mutate(dist_to_next = st_distance(geometry, 
-                                    lead(geometry),
-                                    by_element = TRUE)) %>%
-  group_by(Nili_id, days_before_death, date_il) %>%
-  summarize(pts_in_flight = sum(ground_speed >= 5)/n(),
-            dist_traveled = sum(dist_to_next),
-            avg_speed = mean(ground_speed))
-twoweek_stats <- twoweeks %>%
-  arrange(timestamp_il) %>%
-  group_by(Nili_id) %>%
-  mutate(dist_to_next = st_distance(geometry, 
-                                    lead(geometry),
-                                    by_element = TRUE)) %>%
-  group_by(Nili_id, days_before_death, date_il) %>%
-  summarize(pts_in_flight = sum(ground_speed >= 5)/n(),
-            dist_traveled = sum(dist_to_next),
-            avg_speed = mean(ground_speed))
-
-# Visualize
-twoweek_stats %>%
-  ggplot(aes(x = days_before_death, y = pts_in_flight, col = Nili_id))+
-  geom_line()+
-  theme(legend.position = "none") # super duper messy
-
-twoweek_stats %>%
-  ggplot(aes(x = days_before_death, y = as.numeric(dist_traveled), col = Nili_id))+
-  geom_line()+
-  theme(legend.position = "none")
-
-twoweek_stats %>%
-  ggplot(aes(x = days_before_death, y = as.numeric(avg_speed), col = Nili_id))+
-  geom_line()+
-  theme(legend.position = "none")
-
-# We see hints at decreases in some of these cases, but not anything conclusive. It would be interesting to look at whether there are differences between different types of deaths.
 
 tar_load(mm)
 # Need to recode the causes of mortality according to the legend
@@ -198,16 +101,17 @@ mm <- mm %>%
   mutate(com_words_1 = str_extract(com_words, "^[a-z]{3}"),
          com_words_2 = str_extract(com_words, "(?<=^[a-z]{3}\\_)[a-z]{4}"),
          com_words_3 = str_extract(com_words, "(?<=^[a-z]{3}\\_[a-z]{4}\\_)[a-z]{4}")) %>%
-  mutate(across(starts_with("com_code"), ~replace_na(.x, 0))) %>%
+  mutate(across(starts_with("com_code"), as.character)) %>%
+  mutate(across(starts_with("com_code"), ~replace_na(.x, "0"))) %>%
   mutate(across(starts_with("com_words"), ~replace_na(.x, ""))) %>%
-  mutate(year = lubridate::year(date),
-         month = lubridate::month(date))
+  mutate(year = lubridate::year(date_mm),
+         month = lubridate::month(date_mm))
   
 
-mm_sub <- mm %>% select(id, transm, origin, status, date, year, month, place, `year born`, sex, starts_with("com"))
+mm_sub <- mm %>% select(id, transmitter, origin, status, date_mm, year, month, place, year_born, sex, starts_with("com"))
 
 mm_sub_recent <- mm_sub %>%
-  filter(year %in% 2020:2025)
+  filter(year %in% 2020:2026)
 
 mm_sub_recent %>%
   mutate(across(starts_with("com_words"), as.factor)) %>%
@@ -226,8 +130,8 @@ mm_sub_recent %>%
 mm_sub_recent %>%
   mutate(date_in_year = as.Date(sprintf(
       "2000-%02d-%02d",
-      month(date),
-      day(date)))) %>%
+      month(date_mm),
+      day(date_mm)))) %>%
   mutate(across(starts_with("com_words"), as.factor)) %>%
   ggplot(aes(x = date_in_year, y = 1, col = com_words_1, shape = com_words_2))+
   geom_point(size = 3, alpha = 0.7)+
@@ -255,16 +159,16 @@ mm_sub_recent %>%
 #minPts = minimum events per cluster
 # going to set eps as 3 days and minPts as 2, just offhand.
 # dates converted to numeric will be in seconds, not days
-eps_days <- 5
+eps_days <- 3
 minpts <- 2
-eps_seconds <- 3*24*60*60
-death_dates <- as.matrix(as.numeric(mm_sub_recent$date))
-db <- dbscan(death_dates, eps = eps_seconds, minPts = minpts)
+# eps_seconds <- eps_days*24*60*60
+death_dates <- as.matrix(as.numeric(mm_sub_recent$date_mm)) # this seems to be in units of days, not seconds! That's convenient.
+db <- dbscan(death_dates, eps = eps_days, minPts = minpts)
 mm_sub_recent$cluster_eps5min2 <- db$cluster
 
 # Make new cluster IDs on a per-year basis
 mm_sub_recent <- mm_sub_recent %>%
-  arrange(year, date) %>%   # ensure time order
+  arrange(year, date_mm) %>%   # ensure time order
   group_by(year) %>%
   mutate(
     year_cluster_eps5min2 = case_when(
@@ -273,15 +177,15 @@ mm_sub_recent <- mm_sub_recent %>%
     )
   ) %>%
   ungroup()
-table(mm_sub_recent$year_cluster_eps5min2)
+table(mm_sub_recent$year_cluster_eps5min2) # max of 7 clusters per year
 
 # Now that these are clustered, let's re-plot them, now coloring by cluster and faceting by year.
 mm_sub_recent <- mm_sub_recent %>%
   mutate(
     date_in_year = as.Date(sprintf(
       "2000-%02d-%02d",
-      month(date),
-      day(date)
+      month(date_mm),
+      day(date_mm)
     ))
   )
 
@@ -314,7 +218,7 @@ mm_sub_recent %>%
        shape = "COM_broad",
        x = "Month",
        title = "Mortality clusters, 2020-2025")+
-  scale_color_manual(values = c("gray", "red", "darkorange", "gold", "olivedrab", "dodgerblue", "purple"))+
+  scale_color_manual(values = c("gray", "red", "darkorange", "gold", "olivedrab", "dodgerblue", "purple", "magenta"))+
   guides(color = "none")+
   geom_text(
     data = cluster_labels,
@@ -328,33 +232,31 @@ write_rds(mm_sub_recent, file = here("data/created/mm_sub_recent.RDS"))
 
 # Okay, now it's time to investigate a single poisoning event/clustered mortality event.
 
-# A couple candidates: there's one with 5 individuals in 2022, and there's also one with 13 individuals in 2021.
+# A couple candidates: there's one with 6 individuals in 2022, and there's also one with 13 individuals in 2021.
 # Let's look a bit closer at these.
-# 2021 cluster 4 and 2022 cluster 2.
+# 2021 cluster 4 and 2022 cluster 3.
 
 cluster21 <- mm_sub_recent %>% filter(year_cluster_eps5min2 == 4 & year == 2021)
-cluster22 <- mm_sub_recent %>% filter(year_cluster_eps5min2 == 2 & year == 2022)
+cluster22 <- mm_sub_recent %>% filter(year_cluster_eps5min2 == 3 & year == 2022)
 
 cluster21 # this is the kina valley mass poisoning
 View(cluster21) # sure enough, all of the individuals involved in this event died by poisoning
-range(cluster21$date) # all the same day, 10/24
+range(cluster21$date_mm) # all the same day, 10/24
 
 days_before_max <- 365
 days_before_min <- 0
 days_after_min <- 0
 days_after_max <- 365
 
-cluster21_before_dates <- c(min(cluster21$date)-days(days_before_max), min(cluster21$date)-days(days_before_min))
-cluster21_after_dates <- c(max(cluster21$date)+days(days_after_min), max(cluster21$date)+days(days_after_max))
+cluster21_before_dates <- c(min(cluster21$date_mm)-days(days_before_max), min(cluster21$date_mm)-days(days_before_min))
+cluster21_after_dates <- c(max(cluster21$date_mm)+days(days_after_min), max(cluster21$date_mm)+days(days_after_max))
 cluster21dates <- list(cluster21_before_dates, cluster21_after_dates)
 
 cluster22 # this is also probably a mass poisoning? COM is gout and it's all in the same area, large crater
 View(cluster22) # and yes, sure enough, cause of death for all of them is poisoning.
-cluster22_before_dates <- c(min(cluster22$date)-days(days_before_max), min(cluster22$date)-days(days_before_min))
-cluster22_after_dates <- c(max(cluster22$date)+days(days_after_min), max(cluster22$date)+days(days_after_max))
+cluster22_before_dates <- c(min(cluster22$date_mm)-days(days_before_max), min(cluster22$date_mm)-days(days_before_min))
+cluster22_after_dates <- c(max(cluster22$date_mm)+days(days_after_min), max(cluster22$date_mm)+days(days_after_max))
 cluster22dates <- list(cluster22_before_dates, cluster22_after_dates)
 
 write_rds(cluster21dates, file = "data/created/cluster21dates.RDS")
 write_rds(cluster22dates, file = "data/created/cluster22dates.RDS")
-
-# Next step is to grab the cleaned data. This might get annoying; we'll see. I'm going to copy the data infrastructure straight from arrivalatcarcasses.
